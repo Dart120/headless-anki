@@ -10,7 +10,7 @@ This repository is based on [ThisIsntTheWay/headless-anki](https://github.com/Th
 - AnkiConnect releases pulled from its GitHub mirror instead of the now-unused sr.ht source, with the default version bumped to `26.12.7.0`
 - The `libwebpdemux2` and `libminizip1t64` runtime libraries required by the newer Anki build
 - A corrected README (removed a stale `QT_VERSION` build-arg reference that no longer exists in the Dockerfile)
-- A multi-arch GHCR publish workflow (`.github/workflows/ghcr.yaml`)
+- Publishing switched from Docker Hub to a multi-arch GHCR publish workflow (`.github/workflows/ghcr.yaml`)
 
 The following volumes are exposed and can be mounted by the user:
 - `/data`: Anki data (Profile, decks etc.).
@@ -19,12 +19,12 @@ The following volumes are exposed and can be mounted by the user:
 ## Usage
 To run, execute:
 ```bash
-docker run -d -p 8765:8765 -v $(pwd)/export:/export thisisnttheway/headless-anki:latest
+docker run -d -p 8765:8765 -v $(pwd)/export:/export ghcr.io/dart120/headless-anki:latest
 ```
 
 To bring your own Anki profile, mount it on `/data` in the container:
 ```bash
-docker run -d -v ~/.local/share/Anki2:/data thisisnttheway/headless-anki:latest
+docker run -d -v ~/.local/share/Anki2:/data ghcr.io/dart120/headless-anki:latest
 ```
 
 > [!WARNING]
